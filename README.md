@@ -45,12 +45,41 @@ AND-node (Black's turn)
 ## Requirements
 
 - Python 3.11+
-- Stockfish 18 binary (included in `stockfish-windows-x86-64-avx2/stockfish/`)
-- Internet access for Lichess Syzygy API fallback (or local `.rtbw`/`.rtbz` files)
+- Stockfish 18 binary (**not included** — see below)
+- Internet access for Lichess Syzygy API fallback, **or** local Syzygy tablebase files (**not included** — see below)
 
 ```bash
 pip install -r requirements.txt
 ```
+
+### Stockfish
+
+The Stockfish binary is gitignored and must be downloaded separately.
+
+1. Download Stockfish 18 from **https://stockfishchess.org/download/**
+2. Extract the archive into the repo root so the folder looks like:
+   ```
+   stockfish-windows-x86-64-avx2/
+   └── stockfish/
+       └── stockfish-windows-x86-64-avx2.exe
+   ```
+3. The solver auto-detects this path — no `--stockfish` flag needed unless you place it elsewhere.
+
+### Syzygy Endgame Tablebases (optional but recommended)
+
+Without local files the solver falls back to the **Lichess Syzygy API** (requires internet, adds ~100–500 ms per probe).  For offline or high-throughput use, download the tablebase files locally:
+
+| Size | Coverage | Download |
+|---|---|---|
+| ~1 GB | 3–5 piece | https://syzygy-tables.info |
+| ~149 GB | 6 piece | https://syzygy-tables.info |
+| ~18 TB | 7 piece | https://syzygy-tables.info |
+
+After downloading, point the solver at the directory:
+```bash
+python main.py --fen "<FEN>" --syzygy /path/to/syzygy/files
+```
+Tablebase files (`*.rtbw`, `*.rtbz`) are also gitignored.
 
 ---
 

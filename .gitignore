@@ -1,3 +1,11 @@
+# Chess project — local binaries & generated files
+stockfish-windows-x86-64-avx2/
+*.rtbw
+*.rtbz
+proof_tree.json
+solver.log
+solver_cache.db
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
